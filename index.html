@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>motohiko | 施工管理</title>
+
+<style>
+  /* ============================================
+     ここから下は「見た目（デザイン）」の設定です。
+     文字や色を変えたいときは、このstyleの中を編集してください。
+     参考サイト（moar.jp）のような、余白を生かしたミニマルな
+     デザインにしています。
+     ============================================ */
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+    color: #1a1a1a;
+    line-height: 2;
+    background-color: #ffffff;
+    letter-spacing: 0.03em;
+  }
+
+  /* 全体の横幅を中央にそろえる共通クラス */
+  .inner {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* 小さな英字ラベル（moarのような欧文見出しを意識） */
+  .eyebrow {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    color: #999999;
+    margin: 0 0 18px 0;
+    text-transform: uppercase;
+  }
+
+  /* ヘッダー（会社名・キャッチコピー） */
+  header {
+    padding: 140px 0 120px 0;
+    text-align: center;
+  }
+
+  header .eyebrow {
+    text-align: center;
+  }
+
+  header h1 {
+    margin: 0 0 28px 0;
+    font-size: 40px;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+  }
+
+  header p {
+    margin: 0 auto;
+    font-size: 16px;
+    color: #555555;
+    max-width: 420px;
+  }
+
+  header .line {
+    width: 40px;
+    height: 1px;
+    background-color: #1a1a1a;
+    margin: 40px auto 0 auto;
+  }
+
+  /* 各セクション共通：罫線だけで区切るシンプル構成 */
+  section {
+    padding: 90px 0;
+    border-top: 1px solid #e5e5e5;
+  }
+
+  section h2 {
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    margin: 0 0 40px 0;
+  }
+
+  section p {
+    font-size: 15px;
+    color: #333333;
+  }
+
+  /* 実績・事例 */
+  .works-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .work-item {
+    display: flex;
+    align-items: baseline;
+    gap: 24px;
+    padding: 28px 0;
+    border-bottom: 1px solid #e5e5e5;
+  }
+
+  .work-item:first-child {
+    border-top: 1px solid #e5e5e5;
+  }
+
+  .work-item .num {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 13px;
+    color: #aaaaaa;
+    letter-spacing: 0.1em;
+    flex-shrink: 0;
+    width: 40px;
+  }
+
+  .work-item h3 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 400;
+    flex-shrink: 0;
+    width: 90px;
+  }
+
+  .work-item p {
+    margin: 0;
+    font-size: 14px;
+    color: #666666;
+  }
+
+  /* 連絡先 */
+  .contact-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .contact-table th,
+  .contact-table td {
+    text-align: left;
+    padding: 20px 0;
+    border-bottom: 1px solid #e5e5e5;
+    font-size: 15px;
+    font-weight: 400;
+    vertical-align: top;
+  }
+
+  .contact-table th {
+    width: 140px;
+    color: #999999;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    padding-top: 22px;
+  }
+
+  .contact-table td a {
+    color: #1a1a1a;
+    text-decoration: none;
+    border-bottom: 1px solid #1a1a1a;
+    padding-bottom: 1px;
+  }
+
+  .contact-table td a:hover {
+    color: #666666;
+    border-bottom-color: #666666;
+  }
+
+  /* お問い合わせフォーム */
+  .contact-form {
+    margin-top: 60px;
+  }
+
+  .form-group {
+    margin-bottom: 28px;
+  }
+
+  .form-group label {
+    display: block;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    color: #999999;
+    margin-bottom: 10px;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    padding: 12px 4px;
+    font-family: inherit;
+    font-size: 15px;
+    color: #1a1a1a;
+    border: none;
+    border-bottom: 1px solid #cccccc;
+    background-color: transparent;
+    outline: none;
+    letter-spacing: 0.03em;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus {
+    border-bottom: 1px solid #1a1a1a;
+  }
+
+  .form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+    line-height: 1.8;
+  }
+
+  .form-submit {
+    margin-top: 40px;
+    text-align: center;
+  }
+
+  .form-submit button {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #1a1a1a;
+    background-color: transparent;
+    border: 1px solid #1a1a1a;
+    padding: 16px 48px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .form-submit button:hover {
+    background-color: #1a1a1a;
+    color: #ffffff;
+  }
+
+  /* フッター */
+  footer {
+    text-align: center;
+    padding: 50px 0;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: #aaaaaa;
+  }
+
+  @media (max-width: 600px) {
+    header {
+      padding: 100px 0 80px 0;
+    }
+    header h1 {
+      font-size: 30px;
+      letter-spacing: 0.1em;
+    }
+    section {
+      padding: 60px 0;
+    }
+    .work-item {
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .work-item h3 {
+      width: auto;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+  <!-- ============================================
+       ヘッダー：会社名とキャッチコピー
+       編集したい場合は h1 と p の中の文字を変えてください。
+       ============================================ -->
+  <header>
+    <div class="inner">
+      <p class="eyebrow">Construction Management</p>
+      <h1>motohiko</h1>
+      <p>現場に、静かな信頼を。<br>ひとつひとつの工程に向き合う施工管理。</p>
+      <div class="line"></div>
+    </div>
+  </header>
+
+  <!-- ============================================
+       事業内容
+       ============================================ -->
+  <section id="about">
+    <div class="inner">
+      <p class="eyebrow">About</p>
+      <h2>事業内容</h2>
+      <p>
+        私たちmotohikoは、施工管理を専門に行っております。
+        現場の品質・工程・安全を一貫して管理し、
+        お客様に安心してお任せいただける施工をお約束します。
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================================
+       実績・事例
+       案件を増やしたい場合は、work-item のブロックを
+       コピーして増やしてください。num は連番です。
+       ============================================ -->
+  <section id="works">
+    <div class="inner">
+      <p class="eyebrow">Works</p>
+      <h2>実績・事例</h2>
+      <div class="works-list">
+        <div class="work-item">
+          <span class="num">01</span>
+          <h3>A邸</h3>
+          <p>施工管理を担当した戸建て住宅の事例です。</p>
+        </div>
+        <div class="work-item">
+          <span class="num">02</span>
+          <h3>B邸</h3>
+          <p>施工管理を担当した戸建て住宅の事例です。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       連絡先
+       電話番号・メール・エリア・営業時間は
+       td の中の「××」部分を書き換えてください。
+       ============================================ -->
+  <section id="contact">
+    <div class="inner">
+      <p class="eyebrow">Contact</p>
+      <h2>連絡先・お問い合わせ</h2>
+      <table class="contact-table">
+        <tr>
+          <th>電話</th>
+          <td>000-0000</td>
+        </tr>
+        <tr>
+          <th>メール</th>
+          <td>××</td>
+        </tr>
+        <tr>
+          <th>対応エリア</th>
+          <td>××</td>
+        </tr>
+        <tr>
+          <th>営業時間</th>
+          <td>××</td>
+        </tr>
+        <tr>
+          <th>X (Twitter)</th>
+          <td><a href="https://x.com/home?lang=ja" target="_blank" rel="noopener noreferrer">@motohiko</a></td>
+        </tr>
+      </table>
+
+      <!-- ============================================
+           お問い合わせフォーム（Formspree連携）
+           送信先は action="https://formspree.io/f/xaqgzzdd" です。
+           入力項目のラベル文言は label の中の文字を変えれば
+           変更できます。
+           ============================================ -->
+      <form class="contact-form" action="https://formspree.io/f/xaqgzzdd" method="POST">
+        <div class="form-group">
+          <label for="name">お名前</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email">メールアドレス</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+
+        <div class="form-group">
+          <label for="message">お問い合わせ内容</label>
+          <textarea id="message" name="message" required></textarea>
+        </div>
+
+        <div class="form-submit">
+          <button type="submit">送信する</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============================================
+       フッター
+       ============================================ -->
+  <footer>
+    <p>&copy; 2026 motohiko All Rights Reserved.</p>
+  </footer>
+
+</body>
+</html>
